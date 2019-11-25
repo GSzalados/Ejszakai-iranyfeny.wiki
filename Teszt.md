@@ -1,1 +1,1 @@
-Teszt
+Fejlesztői dokumentáció.
