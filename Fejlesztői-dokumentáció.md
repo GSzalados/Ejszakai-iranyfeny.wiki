@@ -1,5 +1,3 @@
-# Fejlesztői dokumentáció.
-
 ## Tartalomjegyzék:
 1. Feladatleírás
 2. A feladat megoldására kitalált koncepció
