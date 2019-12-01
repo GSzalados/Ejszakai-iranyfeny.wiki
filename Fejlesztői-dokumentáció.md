@@ -4,7 +4,7 @@
 3. Hardware specifikáció
 4. Felhasznált elemek
 5. Szoftver specifikáció
-6. Kapcsolási rajzok
+6. Bekötési rajz
 7. Python kód
 8. Tesztelések menete
 9. Felmerült problémák
@@ -89,7 +89,12 @@ Egy RaspberryPi által vezérelt LED sor ami egy mozgásérzékelő hatására k
   - RPi.GPIO                         0.7.0
   - ssh-import-id                    5.7
 
-## 6. A kód:
+## 6. Bekötési rajz:
+
+![](http://www.kepfeltoltes.eu/view.php?filename=587rajz.png)
+
+
+## 7. Python kód:
 
 - Importáltam a könyvtárakat és létrehoztam a kommunikációs csatornákat
 
@@ -198,3 +203,5 @@ while True:
 				setLights(BLUE_PIN, 0)
 		else:
 			print('Nincs mozgas')
+
+## 8.
