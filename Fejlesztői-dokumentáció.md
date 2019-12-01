@@ -1,17 +1,22 @@
 ## Tartalomjegyzék:
-1. Feladatleírás
+1. Feladat
 2. A feladat megoldására kitalált koncepció
 3. Hardware specifikáció
 4. Felhasznált elemek
 5. Szoftver specifikáció
+6. Kapcsolási rajzok
+7. Python kód
+8. Tesztelések menete
+9. Felmerült problémák
+10. Továbbfejlesztési ötletek
 
-## Feladat:
+## 1. Feladat:
 Egy rendszer megtervezése és megépítése amit egy mikrokontroller vezérel (RaspberryPi, Arduino stb.). 
 
-## Koncepció:
+## 2. Koncepció:
 Egy RaspberryPi által vezérelt LED sor ami egy mozgásérzékelő hatására kapcsolódik fel, ha a fényerő 2 Lux alá esik (nagyjából sötétedés). A fény 10 másodpercig kitart utána pedig lekapcsol. A LED szalag az évszaknak előre definiált színben világít. (Tél - kék, Tavasz - zöld, Nyár - piros, Ősz - narancssárga)
 
-## Hardware Specifikáció:
+## 3. Hardware Specifikáció:
 > Raspberry Pi 4 model B
 
 - Broadcom BCM2711, quad-core Cortex-A72 (ARM v8) 64-bit SoC @ 1.5GHz
@@ -24,7 +29,7 @@ Egy RaspberryPi által vezérelt LED sor ami egy mozgásérzékelő hatására k
 
 ![](https://www.rpibolt.hu/img/15922/RPI-SC0213/485x350/RPI-SC0213.jpg?time=1573810861)
 
-## Felhasznált elemek:
+## 4. Felhasznált elemek:
 > Adafruit TSL2591 Lux szenzor (fényérzékelő):
 - Közvetlenül csatlakoztatható a Raspberry PI 3.3V-os jelszinten működő i2c interfészéhez.
 
@@ -56,7 +61,7 @@ Egy RaspberryPi által vezérelt LED sor ami egy mozgásérzékelő hatására k
 
 ![](https://malnapc.cdn.shoprenter.hu/custom/malnapc/image/cache/w640h480wt1/images/285-00.jpg?lastmod=1572342267.1566830224)
 
-## Szoftver specifikáció:
+## 5. Szoftver specifikáció:
 - A használt operációs rendszer:
   - Raspbian OS
   - Raspbian GNU/Linux
@@ -84,4 +89,112 @@ Egy RaspberryPi által vezérelt LED sor ami egy mozgásérzékelő hatására k
   - RPi.GPIO                         0.7.0
   - ssh-import-id                    5.7
 
+## 6. A kód:
 
+- Importáltam a könyvtárakat és létrehoztam a kommunikációs csatornákat
+
+```
+import time 	
+import board	
+import busio	
+import adafruit_tsl2591	
+import pigpio	
+
+i2c = busio.I2C(board.SCL, board.SDA) 
+sensor = adafruit_tsl2591.TSL2591(i2c)
+
+import RPi.GPIO as GPIO	
+GPIO.setmode(GPIO.BCM)
+
+from datetime import datetime
+dateTimeObj = datetime.now()
+```
+
+- Mozgásérzékelő PIN és trigger jel definiálás
+
+
+```
+PIR_PIN = 7	
+GPIO.setup(PIR_PIN, GPIO.IN)	
+GPIO.add_event_detect(PIR_PIN, GPIO.RISING)
+```
+
+- LED szalag RGB kiosztása és PIN-ek definiálása
+
+```
+RED_PIN   = 17	
+GREEN_PIN = 22
+BLUE_PIN  = 24
+```
+
+- Létrehoztam 4 tömböt amiben a hónapokat jelképezik a számok
+
+```
+tel = [12,1,2]
+tavasz = [3,4,5]
+nyar = [6,7,8]
+osz = [9,10,11]
+```
+- A dátumból kiszedtem a hónapot és ez alapján 4 különböző színt definiáltam a LED számára, az a szín fog a színt fogja kapni a LED amelyik hónapot éppen írjuk
+
+```
+if dateTimeObj.month in tel:
+	bright = 255 
+	r = 0.0
+	g = 0.0
+	b = 255.0
+elif dateTimeObj.month in tavasz:
+	bright = 255
+	r = 0.0
+	g = 128.0
+	b = 0.0
+elif dateTimeObj.month in nyar:
+	bright = 255
+	r = 255.0
+	g = 0.0
+	b = 0.0	
+elif dateTimeObj.month in osz:
+	bright = 255
+	r = 255.0
+	g = 165.0
+	b = 0.0	
+else:
+	nothing
+```
+
+- Létrehoztam a setLights függvényt ami kiszámolja és beállítja a "brightness" és az RGB értékek alapján a 
+
+```
+pi = pigpio.pi()
+
+def setLights(pin, brightness):
+	realBrightness = int(int(brightness) * (float(bright) / 255.0))
+	pi.set_PWM_dutycycle(pin, realBrightness)
+```
+- És végre a látványos rész, egy ciklus fut egészen amíg meg nem szakítjuk. A while cikluson belül lekérdezzük a fényérzékelő szenzor értékét és ki is írja az adott luxot, ez nem fontos, de a fejlesztésnél hasznos volt. A késleltetés 1 másodperc. Ha a fényerő 2 lux alá esik -nagyjából sötétedés, de ez opcionális, hogy hol húzzuk meg a határt- akkor kiírja, hogy "Sotet van" -szintén fejlesztés szempontjából volt érdekes- és lekérdezi a mozgásérzékelőt. Ha a mozgásérzékelő triggerelve van azaz, mozgást érzékel, akkor a már fent említett setLights függvénnyel és a hónapok kombinációjával beállításra kerül a szín.
+10 seces késleltetés után vissza állnak a nulla értékek és kvázi lekapcsol a LED szalag. A try-except funkciót azért építettem bele, mert ha 10 sec alatt valami miatt megszakadt a számláló, akkor a LED-ek nem jutottak el a "lekapcsolási" fázisba, de erről majd a felmerült problémáknál bővebben. A print funkciók zöme a fejlesztés miatt került bele, hogy valamilyen visszajelzést kapjak arról, hogy mi történik éppen. Nem vettem ki őket, mert ha tovább szeretném vinni a fejlesztést akkor egyszerűbb belenyúlni.
+ 
+```	
+while True:
+	lux = sensor.lux
+	print(lux)
+	time.sleep(1.0)
+	if lux < 2:
+		print('Sotet van')
+		if GPIO.event_detected(PIR_PIN):
+			setLights(RED_PIN, r)
+			setLights(GREEN_PIN, g)
+			setLights(BLUE_PIN, b)
+				
+			try:
+				time.sleep(10.5)
+				setLights(RED_PIN, 0)
+				setLights(GREEN_PIN, 0)
+				setLights(BLUE_PIN, 0)
+				
+			except KeyboardInterrupt:
+				setLights(RED_PIN, 0)
+				setLights(GREEN_PIN, 0)
+				setLights(BLUE_PIN, 0)
+		else:
+			print('Nincs mozgas')
