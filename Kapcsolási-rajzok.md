@@ -1,1 +1,0 @@
-Kapcsolási rajzok
