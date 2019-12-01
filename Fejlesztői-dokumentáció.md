@@ -25,5 +25,11 @@ Egy RaspberryPi által vezérelt LED sor ami egy mozgásérzékelő hatására k
 
 ![](https://www.rpibolt.hu/img/15922/ADA-1980_altpic_1/ADA-1980_altpic_1.jpg?time=1571383371)
 
+> PIR mozgásérzékelő szenzor
 
-> 
+![](https://www.rpibolt.hu/img/15922/RPI-641616_altpic_1/RPI-641616_altpic_1.jpg?time=1570976433)
+
+- Ez az 5V-os “Passive Infra Red” érzékelő közvetlenül csatlakoztatható a Raspberry PI-hez.
+- Szenzor bekötése:
+
+![](https://lh6.googleusercontent.com/qPWBm3Gawf0qiEiMmZ5--6yjjIDuHPS0X0trWDDBJhrabRZCmj5ikMNVXLIpbR9ccUctlLemtlqllwlXPk6SD1BQCALeF2L4vk9UHl_b9paUDOCDmrc1hNaBRQ-SFb4rCB8pswq0)
