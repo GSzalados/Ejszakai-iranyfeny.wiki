@@ -6,7 +6,7 @@
 5. Szoftver specifikáció
 6. Bekötési rajz
 7. Python kód
-8. Tesztelések menete
+8. Pár kép a kész projektről
 9. Felmerült problémák
 10. Továbbfejlesztési ötletek
 
@@ -205,4 +205,20 @@ while True:
 			print('Nincs mozgas')
 ```
 
-## 8.
+## 8. Felmerült akadályok:
+
+## 9. Képek:
+
+![](http://www.kepfeltoltes.eu/images/2019/12/02/260IMG_1912.jpeg)
+
+***
+
+![](http://www.kepfeltoltes.eu/images/2019/12/02/703IMG_1914.jpeg)
+
+***
+
+![](http://www.kepfeltoltes.eu/images/2019/12/02/105IMG_1915.jpeg)
+
+***
+
+![](http://www.kepfeltoltes.eu/images/2019/12/02/823IMG_1916.jpeg)
