@@ -222,3 +222,7 @@ while True:
 ***
 
 ![](http://www.kepfeltoltes.eu/images/2019/12/02/823IMG_1916.jpeg)
+
+## 10. Fejlesztési ötletek:
+- Sötétedési adatok gyűjtése adatbázisba
+- Távirányító felprogramozása
