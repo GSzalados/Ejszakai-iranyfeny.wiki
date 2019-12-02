@@ -89,6 +89,8 @@ Egy RaspberryPi által vezérelt LED sor ami egy mozgásérzékelő hatására k
   - RPi.GPIO                         0.7.0
   - ssh-import-id                    5.7
 
+> Én statikus IP-t állítottam az eszköznek: 192.168.0.20, de az elején DHCP-ről kapta illetve WiFi-vel is működik, talán ez a legkényelmesebb módja a további csatlakozáshoz.
+
 ## 6. Bekötési rajz:
 
 ![](http://www.kepfeltoltes.eu/images/2019/12/01/587rajz.png)
@@ -205,7 +207,38 @@ while True:
 			print('Nincs mozgas')
 ```
 
+
+***
+
+![](http://www.kepfeltoltes.eu/images/2019/12/02/809python_code.png)
+
+- A kép azt hivatott illusztrálni, hogy nagyjából mi zajlik a Terminálon, mikor fut a program. Ahogy látszik az elején 136 Lux-ot érzékel a szenzor, ezután letakartam a szenzort és beesett az érték 2 alá viszont nem történt mozgás. A képen ez látszik a 2 Lux alatti értékből, a "Sotet van" illetve "Nincs mozgas" kombinációból. Mikor csak Lux érték és "Sotet van" kombinációt látunk, akkor mozgás történt, felkapcsolt a LED és 10 másodpercig kitartott. A kódnál említettem, hogy voltak további kiíratások számomra, hogy a fejlesztés könnyebb legyen, itt is ezeket látjátok.
+
 ## 8. Felmerült akadályok:
+- A Raspbian OS SD kártyára varázsolása, mivel nem volt elég formázni a kártyát
+  - Flashelni kellett Win32DiskImager nevű programmal
+
+- Mivel headless módon használtam a Raspberryt, így SSH-t használtam a csatlakozáshoz 
+  - Az SD kártyára létre kell hozni egy SSH.txt nevű üres fájlt, ez engedélyezi a csatlakozást
+  - Rákötöttem az itthoni routeremre és DHCP-ről kapott egy IP címet ezt ARP táblából megszereztem és Putty-tyal csatlakoztam a csodálatosan biztonságos alapértelmezett felhasználó és jelszó kombóval.
+
+- i2C csatlakozás engedélyezése
+  - sudo raspi-config
+  - Advanced Options
+  - Enable I2C
+  - Reboot (sudo reboot)
+
+- sudo moduleok telepítése, ezt már fentebb említettem
+
+- Maga az eszközök és hozzátartozó alkatrészek megrendelése
+  - Nagyon alaposan megtervezendő az elején, de tapasztalat hiányában nem volt rá lehetőségem, szóval így maradt az az út, hogy 4-5 alkalommal rendeltem külön az eszközöket
+
+- sudo pigpiod module nem indult el a Raspberry bootolása után és ez miatt nem működött a rendszer
+  - ezt a modulet automatikusan be kell töltetni boot után mégpedig ezzel a paranccsal: sudo systemctl enable pigpiod
+
+- Belefutottam olyan hibába, hogy a Python-ban működött az adott szenzor egy parancsa, de Python3-ban nem futott le, viszont a másik szenzorhoz szükség volt, hogy Python3-ban fusson
+  - Többször is átstrukturáltam és más paranccsal vagy Libraryval dolgoztam adott esetben
+
 
 ## 9. Képek:
 
