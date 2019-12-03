@@ -29,10 +29,6 @@ LED szalag bekötése:
 * Blue - PIN 18 - GPIO 24
 
 
-
-***
-
-
 ![](http://www.kepfeltoltes.eu/images/2019/12/01/587rajz.png)
 
 Ezek után bedugjuk a Raspberrybe a hálózati kábelt.
