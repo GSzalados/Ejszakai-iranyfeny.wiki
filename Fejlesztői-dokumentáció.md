@@ -93,6 +93,27 @@ Egy RaspberryPi által vezérelt LED sor ami egy mozgásérzékelő hatására k
 
 ## 6. Bekötési rajz:
 
+Fényérzékelő bekötése:
+* VIN - PIN 17 - 3V
+* GND - PIN 9 - Ground
+* SDA - PIN 3 - SDA BCM 2
+* SCL - PIN 5 - SCL BCM 3
+
+Mozgásérzékelő bekötése:
+* +5V - PIN 2 - 5V
+* OUT (Jel) - PIN 26 - GPIO 7
+* GND - PIN 33 - Ground
+
+LED szalag bekötése:
+* Green - PIN 15 - GPIO 22 
+* Red - PIN 11 - GPIO 17
+* Blue - PIN 18 - GPIO 24
+
+
+
+***
+
+
 ![](http://www.kepfeltoltes.eu/images/2019/12/01/587rajz.png)
 
 
