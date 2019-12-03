@@ -46,3 +46,11 @@ Már csak a tápcsatlakozók vannak hátra egy a LED-nek egy a gépnek. A csatla
 - Szükségünk lesz az eszköz IP címére, amit a saját routerünk DHCP listájából kaphatunk meg. Vagy ha Windows környezetben dolgozunk arp -a paranccsal a CMD-ben 
 - Szükségünk lesz Putty-ra vagy bármilyen Terminál programra
 - Válasszuk az ssh kapcsolatot és írjuk be az IP címet a csatlakozáshoz:
+
+![](http://www.kepfeltoltes.eu/images/2019/12/03/763K_pkiv_g_s.png)
+
+- Csatlakozzunk az alapértelmezett felhasználó és jelszó kombinációval
+  - Felhasználó: pi
+  - Jelszó: raspberry
+
+# 3. Program futtatása:
