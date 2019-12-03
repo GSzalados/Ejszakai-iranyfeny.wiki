@@ -49,8 +49,16 @@ Már csak a tápcsatlakozók vannak hátra egy a LED-nek egy a gépnek. A csatla
 
 ![](http://www.kepfeltoltes.eu/images/2019/12/03/763K_pkiv_g_s.png)
 
-- Csatlakozzunk az alapértelmezett felhasználó és jelszó kombinációval
-  - Felhasználó: pi
-  - Jelszó: raspberry
+
 
 # 3. Program futtatása:
+
+- Bejelentkezünk az alapértelmezett felhasználó és jelszó kombinációval
+  - Felhasználó: pi
+  - Jelszó: raspberry
+- Ezek után már csak be kell írnunk a konzolba: python3 code.py
+- Szakíthatjuk a kapcsolatot az eszközzel és az áramtalanításig ez így ilyen formában működő
+- Fejlesztés alatt van, hogy elég legyen bekapcsolni az eszközt automatikusan futtassa a kódot.
+
+![](http://www.kepfeltoltes.eu/images/2019/12/02/809python_code.png)
+
