@@ -114,7 +114,7 @@ LED szalag bekötése:
 ***
 
 
-![](http://www.kepfeltoltes.eu/images/2019/12/01/587rajz.png)
+![](http://www.kepfeltoltes.eu/images/2019/12/15/597rajz.png)
 
 
 ## 7. Python kód:
